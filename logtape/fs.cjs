@@ -7,7 +7,7 @@ if (
   "Bun" in globalThis
 ) {
   try {
-    fs = require("node" + ":fs");
+    fs = require(["node", "fs"].join(":"));
   } catch (_) {
     fs = null;
   }
