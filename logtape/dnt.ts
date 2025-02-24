@@ -5,7 +5,7 @@ await emptyDir("./npm");
 
 await build({
   package: {
-    name: "@logtape/logtape",
+    name: metadata.name,
     version: Deno.args[0] ?? metadata.version,
     description: "Simple logging library with zero dependencies for " +
       "Deno/Node.js/Bun/browsers",
@@ -20,6 +20,7 @@ await build({
     repository: {
       type: "git",
       url: "git+https://github.com/dahlia/logtape.git",
+      directory: "logtape/",
     },
     bugs: {
       url: "https://github.com/dahlia/logtape/issues",
@@ -30,12 +31,7 @@ await build({
   },
   outDir: "./npm",
   entryPoints: ["./mod.ts"],
-  importMap: "./deno.json",
-  mappings: {
-    "./filesink.jsr.ts": "./filesink.node.ts",
-    "./filesink.deno.ts": "./filesink.node.ts",
-    "./fs.ts": "./fs.js",
-  },
+  importMap: "../deno.json",
   shims: {
     deno: "dev",
   },
@@ -46,12 +42,6 @@ await build({
     lib: ["ES2021", "DOM"],
   },
   async postBuild() {
-    await Deno.writeTextFile(
-      "npm/esm/fs.js",
-      'import fs from "./fs.cjs";\nexport default fs;\n',
-    );
-    await Deno.copyFile("fs.cjs", "npm/esm/fs.cjs");
-    await Deno.copyFile("fs.cjs", "npm/script/fs.js");
     await Deno.writeTextFile(
       "npm/esm/nodeUtil.js",
       'import util from "./nodeUtil.cjs";\nexport default util;\n',
